@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#252b33">
+
+    <title>NanaAI</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+
+        <div class="app-logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-cloud"></i>
+            </span>
+            <h2>NanaAI</h2>
+        </div>
+
+        <button class="icon-button" id="topMenuBtn">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- DISCOVER PAGE -->
+        <section class="page active" id="discoverPage">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Discover</h1>
+                    <p>Explore characters and worlds.</p>
+                </div>
+
+                <button class="create-button" id="createCharacterBtn">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div class="discover-tabs">
+
+                <button class="discover-tab active"
+                data-discover="characters">
+                    <i class="fa-solid fa-users"></i>
+                    Characters
+                </button>
+
+                <button class="discover-tab"
+                data-discover="creators">
+                    <i class="fa-solid fa-user-group"></i>
+                    Creators
+                </button>
+
+            </div>
+
+            <div class="search-container">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                id="discoverSearch"
+                placeholder="Search characters...">
+
+                <button id="searchFilterBtn">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+
+            </div>
+
+            <div class="hashtag-container" id="hashtagContainer"></div>
+
+            <div class="sort-container">
+
+                <button class="sort-button active" data-sort="popular">
+                    <i class="fa-solid fa-star"></i>
+                    Popular
+                </button>
+
+                <button class="sort-button" data-sort="trending">
+                    <i class="fa-solid fa-fire"></i>
+                    Trending
+                </button>
+
+                <button class="sort-button" data-sort="favorite">
+                    <i class="fa-regular fa-heart"></i>
+                    Favorite
+                </button>
+
+            </div>
+
+            <div class="character-grid" id="discoverCharacters">
+
+                <div class="empty-state">
+                    <i class="fa-solid fa-compass"></i>
+                    <h3>Nothing here yet</h3>
+                    <p>Characters will appear here when available.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT PAGE -->
+        <section class="page" id="chatPage">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Chats</h1>
+                    <p>Your conversations.</p>
+                </div>
+            </div>
+
+            <div class="search-container">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="search"
+                id="chatSearch"
+                placeholder="Search conversations...">
+
+            </div>
+
+            <div class="chat-list" id="chatList">
+
+                <div class="empty-state">
+                    <i class="fa-regular fa-comments"></i>
+                    <h3>No conversations yet</h3>
+                    <p>Start chatting with a character.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITY PAGE -->
+        <section class="page" id="activityPage">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Activity</h1>
+                    <p>Your latest notifications.</p>
+                </div>
+
+                <button class="icon-button" id="notificationSettingsBtn">
+                    <i class="fa-solid fa-gear"></i>
+                </button>
+
+            </div>
+
+            <div class="activity-list" id="activityList">
+
+                <div class="empty-state">
+                    <i class="fa-regular fa-bell"></i>
+                    <h3>No notifications</h3>
+                    <p>Your activities will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE PAGE -->
+        <section class="page" id="profilePage">
+
+            <div class="profile-page">
+
+                <!-- PROFILE BANNER -->
+                <div class="profile-banner" id="profileBanner">
+
+                    <button class="profile-menu-button"
+                    id="profileMenuBtn">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                </div>
+
+
+                <!-- PROFILE IDENTITY -->
+                <div class="profile-identity">
+
+                    <div class="profile-avatar" id="profileAvatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="profile-user-info">
+
+                        <h2 id="profileDisplayName">Your Name</h2>
+
+                        <p id="profileUsername">@username</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE STATS -->
+                <div class="profile-stats">
+
+                    <div class="profile-stat">
+                        <strong id="followingCount">0</strong>
+                        <span>Following</span>
+                    </div>
+
+                    <div class="profile-stat">
+                        <strong id="followersCount">0</strong>
+                        <span>Followers</span>
+                    </div>
+
+                </div>
+
+
+                <!-- PROFILE BIO -->
+                <div class="profile-bio" id="profileBio">
+                    Your profile description.
+                </div>
+
+
+                <!-- PROFILE LINKS -->
+                <div class="profile-links" id="profileLinks"></div>
+
+
+                <!-- PROFILE BUTTONS -->
+                <div class="profile-actions">
+
+                    <button id="editProfileBtn">
+                        <i class="fa-solid fa-pen"></i>
+                        Edit Profile
+                    </button>
+
+                    <button id="shareProfileBtn">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        Share Profile
+                    </button>
+
+                </div>
+
+
+                <!-- PROFILE TABS -->
+                <div class="profile-tabs">
+
+                    <button class="profile-tab active"
+                    data-profile="characters">
+                        Characters
+                    </button>
+
+                    <button class="profile-tab"
+                    data-profile="personas">
+                        Personas
+                    </button>
+
+                    <button class="profile-tab"
+                    data-profile="favorites">
+                        Favorites
+                    </button>
+
+                </div>
+
+
+                <!-- PROFILE SEARCH -->
+                <div class="search-container">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search"
+                    id="profileSearch"
+                    placeholder="Search...">
+
+                </div>
+
+
+                <!-- PROFILE CONTENT -->
+                <div class="profile-content" id="profileContent">
+
+                    <div class="empty-state">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <h3>Nothing here yet</h3>
+                        <p>Your creations will appear here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- CHARACTER CREATOR -->
+    <section class="creator-overlay hidden" id="creatorOverlay">
+
+        <header class="creator-header">
+
+            <button id="closeCreator">
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <h2>Create Character</h2>
+
+            <button id="saveCreator">Save</button>
+
+        </header>
+
+        <div class="creator-progress">
+            <div class="progress-fill" id="creatorProgress"></div>
+        </div>
+
+
+        <!-- STEP 1 -->
+        <div class="creator-step active" data-step="1">
+
+            <h2>Basic Information</h2>
+            <p>Start creating your own character world.</p>
+
+            <label>Character Cover</label>
+
+            <div class="upload-box">
+
+                <input type="file"
+                id="characterCover"
+                accept="image/*">
+
+                <i class="fa-solid fa-image"></i>
+                <span>Upload Cover Image</span>
+                <img id="coverPreview">
+
+            </div>
+
+
+            <label>Genre</label>
+
+            <div class="option-grid">
+
+                <label><input type="checkbox" name="genre" value="Romance"> Romance</label>
+                <label><input type="checkbox" name="genre" value="Fantasy"> Fantasy</label>
+                <label><input type="checkbox" name="genre" value="Slice of Life"> Slice of Life</label>
+                <label><input type="checkbox" name="genre" value="Horror"> Horror</label>
+                <label><input type="checkbox" name="genre" value="Action"> Action</label>
+                <label><input type="checkbox" name="genre" value="Adventure"> Adventure</label>
+                <label><input type="checkbox" name="genre" value="Mystery"> Mystery</label>
+                <label><input type="checkbox" name="genre" value="Drama"> Drama</label>
+                <label><input type="checkbox" name="genre" value="Comedy"> Comedy</label>
+                <label><input type="checkbox" name="genre" value="Sci-Fi"> Sci-Fi</label>
+
+            </div>
+
+            <input type="text" id="customGenre"
+            placeholder="Other genre (optional)">
+
+
+            <label>Bot Name</label>
+            <input type="text" id="botName"
+            placeholder="Enter character bot name">
+
+
+            <label>Chat Display Name</label>
+            <input type="text" id="chatName"
+            placeholder="Name displayed in chat">
+
+
+            <!-- CHARACTER BIO EDITOR -->
+            <div class="bio-editor-section">
+
+                <label>Character Bio</label>
+
+                <p class="bio-hint">
+                    Decorate your character's bio however you like ♡
+                </p>
+
+                <div class="bio-toolbar">
+
+                    <button type="button" data-bio-command="bold"><b>B</b></button>
+                    <button type="button" data-bio-command="italic"><i>I</i></button>
+                    <button type="button" data-bio-command="underline"><u>U</u></button>
+
+                    <button type="button" data-bio-command="justifyLeft">☰</button>
+                    <button type="button" data-bio-command="justifyCenter">≡</button>
+                    <button type="button" data-bio-command="justifyRight">☷</button>
+
+                    <select id="bioFont">
+                        <option value="Arial">Arial</option>
+                        <option value="Georgia">Georgia</option>
+                        <option value="Times New Roman">Times New Roman</option>
+                        <option value="Courier New">Courier New</option>
+                        <option value="Verdana">Verdana</option>
+                    </select>
+
+                    <select id="bioSize">
+                        <option value="2">Small</option>
+                        <option value="3" selected>Normal</option>
+                        <option value="4">Large</option>
+                        <option value="5">Extra Large</option>
+                    </select>
+
+                    <input type="color" id="bioColor"
+                    value="#66758b" title="Text Color">
+
+                </div>
+
+                <div class="bio-insert-tools">
+
+                    <button type="button" id="bioImageBtn">
+                        ＋ Add Photo
+                    </button>
+
+                    <button type="button" id="bioQuoteBtn">
+                        ❝ Add Quote
+                    </button>
+
+                    <button type="button" id="bioDividerBtn">
+                        ─ Add Divider
+                    </button>
+
+                    <input type="file"
+                    id="bioImageInput"
+                    accept="image/*"
+                    hidden>
+
+                </div>
+
+                <div id="characterBio"
+                class="bio-editable"
+                contenteditable="true"
+                data-placeholder="Write something beautiful about your character...">
+                </div>
+
+                <p class="bio-hint">
+                    Write, decorate, and insert photos into your bio ♡
+                </p>
+
+            </div>
+
+
+            <button class="creator-next" data-next="2">
+                Continue <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </div>
+
+
+        <!-- STEP 2 -->
+        <div class="creator-step" data-step="2">
+
+            <h2>World Building</h2>
+            <p>Build the world where your story takes place.</p>
+
+            <label>World Name</label>
+            <input type="text" id="worldName"
+            placeholder="Enter world name">
+
+            <label>Countries</label>
+            <textarea id="worldCountries"
+            placeholder="Enter countries in your world..."></textarea>
+
+            <label>Cities</label>
+            <textarea id="worldCities"
+            placeholder="Enter cities and locations..."></textarea>
+
+            <label>World Description</label>
+            <textarea id="worldDescription"
+            placeholder="Describe the world, its history, rules and atmosphere..."></textarea>
+
+            <div class="creator-navigation">
+
+                <button class="creator-back" data-back="1">Back</button>
+                <button class="creator-next" data-next="3">Continue</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 3 -->
+        <div class="creator-step" data-step="3">
+
+            <h2>Character Conditions</h2>
+            <p>Create the characters who live in your world.</p>
+
+            <div id="createdCharacters"></div>
+
+            <button class="add-character-button" id="addCharacterBtn">
+                <i class="fa-solid fa-plus"></i>
+                Add Character
+            </button>
+
+            <div class="creator-navigation">
+
+                <button class="creator-back" data-back="2">Back</button>
+                <button class="creator-next" data-next="4">Continue</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 4 -->
+        <div class="creator-step" data-step="4">
+
+            <h2>{{User}} Conditions</h2>
+            <p>Define the appearance and details of the user.</p>
+
+            <label>Hair</label>
+            <textarea id="userHair" placeholder="Hair texture, style, length and color..."></textarea>
+
+            <label>Eyes</label>
+            <textarea id="userEyes" placeholder="Eye shape, eyelashes and color..."></textarea>
+
+            <label>Face</label>
+            <textarea id="userFace" placeholder="Face shape, freckles, marks and details..."></textarea>
+
+            <label>Body</label>
+            <textarea id="userBody" placeholder="Body type, height and other details..."></textarea>
+
+            <label>Hands</label>
+            <textarea id="userHands" placeholder="Hand shape, fingers, nails and details..."></textarea>
+
+            <label>Clothing</label>
+            <textarea id="userClothing" placeholder="Clothing and accessories..."></textarea>
+
+            <label>Age</label>
+            <input type="number" id="userAge" min="0" placeholder="Age">
+
+            <label>Personality</label>
+            <textarea id="userPersonality" placeholder="Describe personality..."></textarea>
+
+            <label>Other Details</label>
+            <textarea id="userOther" placeholder="Additional appearance or conditions..."></textarea>
+
+            <div class="creator-navigation">
+
+                <button class="creator-back" data-back="3">Back</button>
+                <button class="creator-next" data-next="5">Continue</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 5 -->
+        <div class="creator-step" data-step="5">
+
+            <h2>Final Details</h2>
+            <p>Complete your character creation.</p>
+
+            <label>Short Description</label>
+            <textarea id="botDescription"
+            placeholder="Write a short introduction about your bot..."></textarea>
+
+            <label>Creator Notes (Optional)</label>
+            <textarea id="creatorNotes"
+            placeholder="Additional notes..."></textarea>
+
+            <div class="creator-navigation">
+
+                <button class="creator-back" data-back="4">Back</button>
+                <button class="creator-next" data-next="6">Review</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STEP 6 -->
+        <div class="creator-step" data-step="6">
+
+            <h2>Review Character</h2>
+
+            <div id="creatorReview"></div>
+
+            <div class="creator-navigation">
+
+                <button class="creator-back" data-back="5">Back</button>
+
+                <button id="publishCharacter">
+                    Create Character
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-navigation">
+
+        <button class="nav-item active" data-page="discoverPage">
+            <i class="fa-solid fa-compass"></i>
+            <span>Discover</span>
+        </button>
+
+        <button class="nav-item" data-page="chatPage">
+            <i class="fa-regular fa-comments"></i>
+            <span>Chat</span>
+        </button>
+
+        <button class="nav-item" data-page="activityPage">
+            <i class="fa-regular fa-bell"></i>
+            <span>Activity</span>
+        </button>
+
+        <button class="nav-item" data-page="profilePage">
+            <i class="fa-regular fa-user"></i>
+            <span>Profile</span>
+        </button>
+
+    </nav>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
